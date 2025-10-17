@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>حسين عوده لجميع مستلزمات الكهرباء</title>
+  <style>
+    :root{
+      --accent:#ffd400; /* electric yellow */
+      --bg:#0f1113; /* dark industrial */
+      --surface:#151718;
+      --muted:#9aa0a6;
+      --card:#1b1d1f;
+      --success:#25D366;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Segoe UI, Roboto, Arial, sans-serif; background:var(--bg);color:#fff;line-height:1.4}
+    a{color:inherit;text-decoration:none}
+    header{background:linear-gradient(90deg,var(--surface),#131416);padding:14px 18px;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    .logo{width:56px;height:56px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--bg);font-size:20px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;color:var(--muted)}
+    .lang-toggle{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px 8px;border-radius:8px;color:var(--muted)}
+
+    .hero{background:linear-gradient(90deg,rgba(255,212,0,0.06),rgba(255,212,0,0.03));border-radius:12px;padding:20px;display:flex;gap:18px;align-items:center;margin-top:18px}
+    .hero h2{margin:0;font-size:22px}
+    .hero p{margin:6px 0 0 0;color:var(--muted)}
+    .searchbar{display:flex;gap:8px;margin-top:12px}
+    .searchbar input{flex:1;padding:12px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff}
+    .searchbar button{background:var(--accent);border:0;padding:12px 16px;border-radius:999px;font-weight:700;color:var(--bg)}
+
+    .cats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .cat{background:var(--card);padding:12px 14px;border-radius:12px;min-width:140px;text-align:center;color:var(--muted);cursor:pointer}
+    .cat.active{box-shadow:0 8px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,212,0,0.08);color:#fff}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;padding:12px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.02)}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:8px;background:linear-gradient(90deg,#111,#222)}
+    .card h3{margin:10px 0 6px 0;font-size:16px}
+    .price{font-weight:800;color:var(--accent)}
+
+    .actions{margin-top:auto;display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+    .btn-primary{background:var(--accent);color:var(--bg);font-weight:700}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .whatsapp-fab{position:fixed;left:18px;bottom:18px;background:var(--success);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(37,211,102,0.16);z-index:70}
+    footer{padding:18px 0;color:var(--muted);margin-top:28px}
+    .footer-grid{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
+    .modal .panel{background:var(--surface);width:100%;max-width:760px;border-radius:12px;padding:18px;color:#fff}
+
+    @media (max-width:640px){.hero{flex-direction:column;align-items:flex-start}.container{padding:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo">⚡</div>
+        <div>
+          <h1 id="siteTitle">مرحبًا بكم في متجر حسين عوده لجميع مستلزمات الكهرباء ⚡</h1>
+          <p id="siteTag">أسلاك، لمبات، مفاتيح، لوحات توزيع — جودة وسرعة توصيل</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#home" id="navHome">الرئيسية</a>
+        <a href="#about" id="navAbout">من نحن</a>
+        <a href="#contact" id="navContact">تواصل</a>
+        <button class="lang-toggle" id="lang" title="تبديل اللغة">ع</button>
+        <button class="btn cta" onclick="openCart()">السلة <span id="cartCountSmall" style="margin-left:8px;display:none" class="badge">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div class="left">
+        <h2>حسّن مشاريعك بأفضل الأدوات الكهربائية</h2>
+        <p>نوفر مستلزمات كهربائية للمحترفين وللمنزل — توصيل سريع وخدمة تركيب عند الطلب.</p>
+        <div class="searchbar">
+          <input type="search" id="q" placeholder="ابحث عن منتج — مفاتيح، لمبات، كابلات..." />
+          <button id="searchBtn">بحث</button>
+        </div>
+      </div>
+      <div style="width:160px;height:100px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--bg);background:linear-gradient(90deg,var(--accent),#ffdf6b)">شعارك</div>
+    </section>
+
+    <section class="cats" aria-label="الفئات">
+      <div class="cat active" data-cat="all">جميع الفئات</div>
+      <div class="cat" data-cat="switches">مفاتيح وبريز</div>
+      <div class="cat" data-cat="lights">لمبات وكشافات</div>
+      <div class="cat" data-cat="cables">كابلات وأسلاك</div>
+      <div class="cat" data-cat="panels">لوحات كهرباء</div>
+      <div class="cat" data-cat="tools">أدوات ومعدات</div>
+    </section>
+
+    <section class="grid" id="products"></section>
+
+    <section id="about" style="margin-top:28px;background:linear-gradient(90deg,rgba(255,212,0,0.03),transparent);padding:18px;border-radius:12px">
+      <h3>من نحن</h3>
+      <p>نحن متجر <strong>حسين عوده لجميع مستلزمات الكهرباء</strong>. نوفر جميع الأدوات والمعدات الكهربائية بأعلى جودة وأسعار مناسبة. هدفنا تلبية احتياجات الفنيين والمحترفين مع سرعة توصيل وخدمة ما بعد البيع.</p>
+    </section>
+
+    <section id="contact" style="margin-top:18px;padding:18px;border-radius:12px;background:var(--card);color:var(--muted)">
+      <h4 style="color:#fff">تواصل معنا</h4>
+      <div>واتساب: <a href="https://wa.me/201123393030" target="_blank">01123393030</a></div>
+      <div>ايميل: <a href="mailto:hessenouda@gmail.com">hessenouda@gmail.com</a></div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>© 2025 حسين عوده — جميع الحقوق محفوظة</div>
+        <div>طرق الدفع: تحويل بنكي • InstaPay • عملات رقمية</div>
+        <div>تواصل سريع: <a href="https://wa.me/201123393030">واتساب</a></div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>السلة</h3>
+        <button onclick="closeModal()">إغلاق</button>
+      </div>
+      <div id="cartItems" style="margin-top:12px;color:var(--muted)"></div>
+      <hr style="margin:12px 0;border-color:rgba(255,255,255,0.04)" />
+      <div>
+        <h4 style="color:#fff">بيانات الشحن</h4>
+        <div class="field"><label>الاسم الكامل</label><input id="fullname" /></div>
+        <div class="field"><label>رقم الهاتف</label><input id="phone" /></div>
+        <div class="field"><label>العنوان</label><textarea id="address"></textarea></div>
+        <h4 style="color:#fff">اختر طريقة الدفع</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="payment active" data-pay="bank" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);cursor:pointer">تحويل بنكي</div>
+          <div class="payment" data-pay="instapay" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);cursor:pointer">InstaPay</div>
+          <div class="payment" data-pay="crypto" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);cursor:pointer">عملات رقمية</div>
+          <div class="payment" data-pay="cod" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);cursor:pointer">الدفع عند الاستلام</div>
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" id="placeOrder">تقديم الطلب</button>
+        </div>
+        <div id="paymentInstructions" style="margin-top:12px;background:#fff8e1;color:#111;padding:12px;border-radius:8px;display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="whatsapp-fab" href="https://wa.me/201123393030" target="_blank" title="تواصل عبر واتساب">💬</a>
+
+  <script>
+    const PRODUCTS = [
+      {id:1,name:'مفتاح حوائط واحد',cat:'switches',price:40,img:'https://via.placeholder.com/600x400?text=Switch+1'},
+      {id:2,name:'لمبة LED 9W',cat:'lights',price:32,img:'https://via.placeholder.com/600x400?text=LED+9W'},
+      {id:3,name:'كيبل كهرباء 3x1.5',cat:'cables',price:120,img:'https://via.placeholder.com/600x400?text=Cable+3x1.5'},
+      {id:4,name:'لوحة توزيع 4 دوائر',cat:'panels',price:900,img:'https://via.placeholder.com/600x400?text=Panel+4'},
+      {id:5,name:'عدة فني كهرباء',cat:'tools',price:260,img:'https://via.placeholder.com/600x400?text=Kit'},
+    ];
+
+    let cart = {};
+
+    function renderProducts(filter='all', q='') {
+      const root = document.getElementById('products'); root.innerHTML='';
+      const list = PRODUCTS.filter(p=> (filter==='all' || p.cat===filter) && (q==='' || p.name.includes(q)));
+      if(list.length===0){ root.innerHTML='<div style="padding:40px;text-align:center;color:var(--muted)">لا توجد منتجات</div>'; return }
+      list.forEach(p=>{
+        const el = document.createElement('div'); el.className='card';
+        el.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" />
+          <h3>${p.name}</h3>
+          <div class="price">${p.price} ج.م</div>
+          <div class="actions">
+            <button class="btn btn-outline" onclick="viewDetails(${p.id})">عرض</button>
+            <button class="btn btn-primary" onclick="addToCart(${p.id})">أضف للسلة</button>
+            <button class="btn btn-outline" onclick="orderWhatsapp(${p.id})">طلب عبر واتساب</button>
+          </div>
+        `;
+        root.appendChild(el);
+      });
+    }
+
+    function addToCart(id){ cart[id] = (cart[id]||0)+1; updateCartBadge(); }
+    function removeFromCart(id){ if(!cart[id])return; cart[id]--; if(cart[id]<=0) delete cart[id]; updateCartBadge(); renderCartItems(); }
+    function updateCartBadge(){ const c = Object.values(cart).reduce((a,b)=>a+b,0); const b=document.getElementById('cartCountSmall'); if(c>0){ b.style.display='inline-flex'; b.textContent=c;} else b.style.display='none'; }
+
+    function renderCartItems(){
+      const root = document.getElementById('cartItems'); root.innerHTML='';
+      const ids = Object.keys(cart); if(ids.length===0){ root.innerHTML='<div style="padding:20px;color:var(--muted)">السلة فارغة</div>'; return }
+      let total=0; ids.forEach(id=>{
+        const p = PRODUCTS.find(x=>x.id==id); const qty = cart[id]; total += p.price*qty;
+        const row = document.createElement('div'); row.style.display='flex';row.style.justifyContent='space-between';row.style.alignItems='center';row.style.marginBottom='8px';
+        row.innerHTML = `<div>${p.name} x ${qty}</div><div>${p.price*qty} ج.م <button style='margin-left:8px' onclick='removeFromCart(${id})'>-</button></div>`;
+        root.appendChild(row);
+      });
+      const tot = document.createElement('div'); tot.style.marginTop='10px'; tot.style.fontWeight='700'; tot.textContent = 'المجموع: '+total+' ج.م'; root.appendChild(tot);
+    }
+
+    function openCart(){ document.getElementById('modal').style.display='flex'; renderCartItems(); }
+    function closeModal(){ document.getElementById('modal').style.display='none'; }
+
+    document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',e=>{ document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active')); e.currentTarget.classList.add('active'); renderProducts(e.currentTarget.dataset.cat); }));
+    document.getElementById('searchBtn').addEventListener('click',()=>{ renderProducts('all',document.getElementById('q').value); });
+
+    function viewDetails(id){ const p = PRODUCTS.find(x=>x.id==id); alert(p.name + "\\nالسعر: "+p.price+" ج.م"); }
+    function orderWhatsapp(id){ const p = PRODUCTS.find(x=>x.id==id); const text = encodeURIComponent(`أرغب في طلب المنتج: ${p.name} - الكمية: 1 - السعر: ${p.price} ج.م\\nالاسم: \\nالعنوان: \\nالرقم:`); window.open('https://wa.me/201123393030?text='+text,'_blank'); }
+
+    // payment instructions switch
+    document.querySelectorAll('.payment').forEach(p=>p.addEventListener('click',e=>{ document.querySelectorAll('.payment').forEach(x=>x.classList.remove('active')); e.currentTarget.classList.add('active'); showPaymentInstructions(e.currentTarget.dataset.pay); }));
+
+    function showPaymentInstructions(method){
+      const el = document.getElementById('paymentInstructions'); el.style.display='block';
+      if(method==='bank'){
+        el.innerHTML = `<strong>تحويل بنكي</strong><p>البنك: [اسم البنك] — رقم الحساب: <code>123456789</code> — اسم الحساب: <strong>حسين عوده</strong></p><p>بعد التحويل أرسل إيصال التحويل على رقم الواتساب.</p>`;
+      } else if(method==='instapay'){
+        el.innerHTML = `<strong>InstaPay</strong><p>ادفع عبر InstaPay ثم أرسل اثبات الدفع للواتساب.</p>`;
+      } else if(method==='crypto'){
+        el.innerHTML = `<strong>عملات رقمية</strong><p>العنوان USDT (TRC20): <code>TXXXXXXXXXXXXXXXX</code><br>أرسل إيصال التحويل على واتساب.</p>`;
+      } else {
+        el.innerHTML = `<strong>الدفع عند الاستلام</strong><p>ادفع للساعي عند التسليم.</p>`;
+      }
+    }
+
+    document.getElementById('placeOrder').addEventListener('click',()=>{
+      const fullname = document.getElementById('fullname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      if(!fullname||!phone||!address){ alert('من فضلك اكمل بيانات الشحن'); return; }
+      if(Object.keys(cart).length===0){ alert('السلة فارغة'); return; }
+      const order = { id:'ORD'+Date.now(), customer:{fullname,phone,address}, items:cart, payment: document.querySelector('.payment.active').dataset.pay };
+      console.log('NEW ORDER', order);
+      alert('تم إنشاء الطلب: '+order.id+'\\nسيتم التواصل معك لتأكيد الدفع والتوصيل.');
+      cart = {}; updateCartBadge(); closeModal();
+    });
+
+    // initial render
+    renderProducts();
+  </script>
+</body>
+</html>
